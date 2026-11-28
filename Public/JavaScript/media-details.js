@@ -43,7 +43,6 @@ const postersLabel = document.getElementById("posters-label");
 const postersContainer = document.getElementById("posters-scroll-container");
 
 const backButton = document.getElementById('details-back');
-//backButton.href =  `media-details.html?id=${showID}&type=tv&show=${showID}&season=${seasonNumber}`
 
 let credits;
 let images;
@@ -128,7 +127,7 @@ else if(seasonNumber)
         episodeContainer.style.display = 'flex';
     }
 
-    // Clear any existing boilerplate HTML inside the container
+    // Clear any existing HTML inside the container
     episodeContainer.innerHTML = '';
     
     // Loop through data and build cards
@@ -239,13 +238,10 @@ castContainer.innerHTML = "";
         castContainer.style.display = 'none';
     }
 
-    // 4. Loop through each actor in your database list
     credits.Cast.forEach(credit => {
-        // Create a brand new div element for the card
         const card = document.createElement("div");
         card.classList.add("cast-card");
 
-        // Fill the card with the exact HTML template structure
         card.innerHTML = `
         <a href="person-details.html?id=${credit.ID}&${backFromCreditsInfo}" class="movie-link">
             <div class="cast-image-circle">
@@ -256,7 +252,6 @@ castContainer.innerHTML = "";
             </a>
         `;
 
-        // Stick the finished card right into the container
         castContainer.appendChild(card);
     });
 
@@ -270,13 +265,10 @@ if(credits.Crew.length == 0) {
     crewContainer.style.display = 'none';
 }
 
-// 4. Loop through each actor in your database list
 credits.Crew.forEach(credit => {
-    // Create a brand new div element for the card
     const card = document.createElement("div");
     card.classList.add("cast-card");
 
-    // Fill the card with the exact HTML template structure
     card.innerHTML = `
     <a href="person-details.html?id=${credit.ID}&${backFromCreditsInfo}" class="movie-link">
         <div class="cast-image-circle">
@@ -287,7 +279,6 @@ credits.Crew.forEach(credit => {
     </a>
     `;
 
-    // Stick the finished card right into the container
     crewContainer.appendChild(card);
 });
 
@@ -303,13 +294,10 @@ if(episodeNumber) {
         guestLabel.style.display = 'initial';
         guestContainer.style.display = 'flex';
     }
-    // 4. Loop through each actor in your database list
     credits.GuestStars.forEach(credit => {
-        // Create a brand new div element for the card
         const card = document.createElement("div");
         card.classList.add("cast-card");
 
-        // Fill the card with the exact HTML template structure
         card.innerHTML = `
         <a href="person-details.html?id=${credit.ID}&${backFromCreditsInfo}" class="movie-link">
             <div class="cast-image-circle">
@@ -320,13 +308,11 @@ if(episodeNumber) {
         </a>
         `;
 
-        // Stick the finished card right into the container
         guestContainer.appendChild(card);
     });
 }
 
 if(episodeNumber || seasonNumber) {
-    // Clear any existing boilerplate HTML inside the container
    imagesContainer.innerHTML = '';
    
    imageLabel.style.display = 'initial';
@@ -356,7 +342,6 @@ if(episodeNumber || seasonNumber) {
    });
 }
 else if(showID || movieID) {
-    // Clear any existing boilerplate HTML inside the container
     const backdropsContainer = document.getElementById("backdrops-scroll-container");
     backdropsContainer.innerHTML = '';
 
@@ -423,7 +408,6 @@ videos.forEach(videoItem => {
     const card = document.createElement('div');
     card.className = 'video-card'; 
 
-    // 1. Set up a lightweight thumbnail placeholder using YouTube's image servers
     card.innerHTML = `
         <div class="video-player-container" data-video-key="${videoItem.key}">
             <img class="video-thumbnail" src="https://img.youtube.com/vi/${videoItem.key}/maxresdefault.jpg" alt="${videoItem.name}">
@@ -435,11 +419,9 @@ videos.forEach(videoItem => {
         </div>
     `;
 
-    // 2. Add an event listener so the heavy video ONLY loads when someone clicks the card
     card.querySelector('.video-player-container').addEventListener('click', function() {
         const videoKey = this.getAttribute('data-video-key');
         
-        // Swap the image out for the live iframe with autoplay safely turned on here
         this.innerHTML = `
             <iframe 
                 src="https://youtube.com/embed/${videoItem.key}?autoplay=1&mute=1&rel=0" 

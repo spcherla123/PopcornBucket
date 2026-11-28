@@ -32,24 +32,6 @@ export function Authenticate()
     .catch(err => console.error(err));
 }
 
-/**
- * Fetches and formats the details of a specific movie from the TMDB API.
- * 
- * @async
- * @function GetMovieDetails
- * @param {number|string} InMovieID - The unique identifier of the movie.
- * @returns {Promise<{
- *   ID: number,
- *   Title: string,
- *   PosterPath: string|null,
- *   BackdropPath: string|null,
- *   Runtime: number,
- *   Tagline: string,
- *   Overview: string,
- *   ReleaseDate: string,
- *   TMDBRating: number
- * }|undefined>} A promise that resolves to the formatted movie details, or undefined if an error occurs.
- */
 export async function GetMovieDetails(InMovieID) {
     try {
         const detailsUrl = `${BASE_URL}/movie/${InMovieID}?language=en-US`;
@@ -73,34 +55,6 @@ export async function GetMovieDetails(InMovieID) {
     }
 }
 
-/**
- * Fetches and formats the details of a specific TV show, including its seasons, from the TMDB API.
- * 
- * @async
- * @function GetShowDetails
- * @param {number|string} InTVShowID - The unique identifier of the TV show.
- * @returns {Promise<{
- *   ID: number,
- *   Name: string,
- *   PosterPath: string|null,
- *   BackdropPath: string|null,
- *   NumberOfSeasons: number,
- *   Tagline: string,
- *   Overview: string,
- *   FirstAirDate: string,
- *   TMDBRating: string,
- *   Seasons: Array<{
- *     ID: number,
- *     Name: string,
- *     SeasonNumber: number,
- *     Overview: string,
- *     PosterPath: string|null,
- *     EpisodeCount: number,
- *     AirDate: string,
- *     TMDBRating: number
- *   }>
- * }|undefined>} A promise that resolves to the formatted TV show details, or undefined if an error occurs.
- */
 export async function GetShowDetails(InTVShowID) {
     try {
         const detailsUrl = `${BASE_URL}/tv/${InTVShowID}?language=en-US`;
@@ -135,35 +89,6 @@ export async function GetShowDetails(InTVShowID) {
     }
 }
 
-/**
- * Fetches and formats the details of a specific TV show season, including all its episodes.
- * 
- * @async
- * @function GetSeasonDetails
- * @param {number|string} InShowID - The unique identifier of the TV show.
- * @param {number|string} InSeasonNumber - The season number.
- * @returns {Promise<{
- *   ID: number,
- *   Name: string,
- *   SeasonNumber: number,
- *   Overview: string,
- *   PosterPath: string|null,
- *   EpisodeCount: number,
- *   AirDate: string,
- *   TMDBRating: string,
- *   Episodes: Array<{
- *     ID: number,
- *     Name: string,
- *     EpisodeNumber: number,
- *     SeasonNumber: number,
- *     ShowID: number,
- *     Overview: string,
- *     StillPath: string|null,
- *     AirDate: string,
- *     TMDBRating: number
- *   }>
- * }|undefined>} A promise that resolves to the formatted season details, or undefined if an error occurs.
- */
 export async function GetSeasonDetails(InShowID, InSeasonNumber) {
     try {
         const detailsUrl = `${BASE_URL}/tv/${InShowID}/season/${InSeasonNumber}`;
@@ -235,27 +160,6 @@ export async function GetPersonDetails(InPersonID) {
     }
 }
 
-/**
- * Fetches and formats the details of a single specific TV show episode.
- * 
- * @async
- * @function GetEpisodeDetails
- * @param {number|string} InShowID - The unique identifier of the TV show.
- * @param {number|string} InSeasonNumber - The season number.
- * @param {number|string} InEpisodeNumber - The episode number.
- * @returns {Promise<{
- *   ID: number,
- *   Name: string,
- *   EpisodeNumber: number,
- *   SeasonNumber: number,
- *   ShowID: number,
- *   Overview: string,
- *   StillPath: string|null,
- *   AirDate: string,
- *   TMDBRating: number,
- *   Runtime: number
- * }|undefined>} A promise that resolves to the formatted episode details, or undefined if an error occurs.
- */
 export async function GetEpisodeDetails(InShowID, InSeasonNumber, InEpisodeNumber) {
     try {
         const detailsUrl = `${BASE_URL}/tv/${InShowID}/season/${InSeasonNumber}/episode/${InEpisodeNumber}?language=en-US`;
@@ -299,19 +203,6 @@ export async function GetMoviesBySearch(InSearch, InPage = 1, InAdultIncluded = 
      }
 }
 
-/** 
- * Returns the movies filtered by a search keyword.
- * 
- * @async
- * @function GetPeopleBySearch
- * @param {string} InSearch - The search query/keyword.
- * @param {boolean} [InAdultIncluded=true] - Whether to include adult/NSFW content in search results.
- * @returns {Promise<Array<{
- *   ID: number,
- *   Title: string,
- *   PosterPath: string|null
- * }>|undefined>} A promise that resolves to an array of matching movies, or undefined if an error occurs.
- */
 export async function GetPersonBySearch(InSearch, InAdultIncluded = true) {
     try {
         const url = `${BASE_URL}/search/person?query=${InSearch}&include_adult=${InAdultIncluded}&language=en-US&page=1`; 
@@ -323,19 +214,7 @@ export async function GetPersonBySearch(InSearch, InAdultIncluded = true) {
         console.error("Oops! Couldn't load the movies by search:", error);
      }
     }
-/** 
- * Returns the movies filtered by a search keyword.
- * 
- * @async
- * @function GetShowsBySearch
- * @param {string} InSearch - The search query/keyword.
- * @param {boolean} [InAdultIncluded=true] - Whether to include adult/NSFW content in search results.
- * @returns {Promise<Array<{
- *   ID: number,
- *   Title: string,
- *   PosterPath: string|null
- * }>|undefined>} A promise that resolves to an array of matching movies, or undefined if an error occurs.
- */
+
 export async function GetShowsBySearch(InSearch, InYear = -1, InFirstAirDate = -1, InAdultIncluded = true) {
     try {
 
@@ -367,14 +246,7 @@ export async function GetShowsBySearch(InSearch, InYear = -1, InFirstAirDate = -
      }
 }
 
-/**
- * Fetches raw TMDB video data tracks (trailers, teasers, featurettes) for a specific movie.
- * 
- * @async
- * @function GetVideosByMovie
- * @param {number|string} InMovieID - The unique identifier of the movie.
- * @returns {Promise<Array<Object>|undefined>} A promise that resolves to the raw list of video objects from TMDB, or undefined if an error occurs.
- */
+
 export async function GetVideosByMovie(InMovieID) {
     try {
         const url = `${BASE_URL}/movie/${InMovieID}/videos`; 
@@ -388,14 +260,6 @@ export async function GetVideosByMovie(InMovieID) {
      }
 }
 
-/**
- * Fetches raw TMDB video data tracks (trailers, teasers, featurettes) for a specific TV show.
- * 
- * @async
- * @function GetVideosByShow
- * @param {number|string} InTVShowID - The unique identifier of the TV show.
- * @returns {Promise<Array<Object>|undefined>} A promise that resolves to the raw list of video objects from TMDB, or undefined if an error occurs.
- */
 export async function GetVideosByShow(InTVShowID) {
     try {
         const url = `${BASE_URL}/tv/${InTVShowID}/videos`; 
@@ -408,15 +272,6 @@ export async function GetVideosByShow(InTVShowID) {
      }
 }
 
-/**
- * Fetches raw TMDB video data tracks (trailers, teasers, featurettes) for a specific TV show season.
- * 
- * @async
- * @function GetVideosByShow
- * @param {number|string} InTVShowID - The unique identifier of the TV show season.
- * @param {number} InSeasonNumber - The unique identifier of the TV show season.
- * @returns {Promise<Array<Object>|undefined>} A promise that resolves to the raw list of video objects from TMDB, or undefined if an error occurs.
- */
 export async function GetVideosBySeason(InTVShowID, InSeasonNumber) {
     try {
         const url = `${BASE_URL}/tv/${InTVShowID}/season/${InSeasonNumber}/videos`; 
@@ -429,16 +284,6 @@ export async function GetVideosBySeason(InTVShowID, InSeasonNumber) {
      }
 }
 
-/**
- * Fetches raw TMDB video data tracks (trailers, teasers, featurettes) for a specific TV show season.
- * 
- * @async
- * @function GetVideosByShow
- * @param {number|string} InTVShowID - The unique identifier of the TV show season.
- * @param {number} InSeasonNumber - The unique identifier of the TV show season.
- * @param {number} InEpisodeNumber - The unique identifier of the TV show season.
- * @returns {Promise<Array<Object>|undefined>} A promise that resolves to the raw list of video objects from TMDB, or undefined if an error occurs.
- */
 export async function GetVideosByEpisode(InTVShowID, InSeasonNumber, InEpisodeNumber) {
     try {
         const url = `${BASE_URL}/tv/${InTVShowID}/season/${InSeasonNumber}/episode/${InEpisodeNumber}/videos`; 
@@ -451,18 +296,6 @@ export async function GetVideosByEpisode(InTVShowID, InSeasonNumber, InEpisodeNu
      }
 }
 
-/**
- * Fetches the daily trending movies and TV shows combined.
- * 
- * @async
- * @function GetTrendingAll
- * @returns {Promise<Array<{
- *   MediaType: "movie"|"tv",
- *   ID: number,
- *   TitleOrName: string,
- *   PosterPath: string|null
- * }>|undefined>} A promise that resolves to an array of trending media objects, or undefined if an error occurs.
- */
 export async function GetTrendingAll() {
     try {
         const response = await fetch(`${BASE_URL}/trending/all/day?language=en-US`, OPTIONS);
@@ -482,17 +315,6 @@ export async function GetTrendingAll() {
     }
 }
 
-/**
- * Fetches the current list of popular movies on TMDB.
- * 
- * @async
- * @function GetPopularMovies
- * @returns {Promise<Array<{
- *   ID: number,
- *   Title: string,
- *   PosterPath: string|null
- * }>|undefined>} A promise that resolves to an array of popular movies, or undefined if an error occurs.
- */
 export async function GetPopularMovies() {
     try {
         const response = await fetch(`${BASE_URL}/movie/popular?language=en-US&page=1`, OPTIONS);
@@ -511,19 +333,6 @@ export async function GetPopularMovies() {
     }
 }
 
-
-/**
- * Fetches the cast credits for a specific movie.
- * 
- * @async
- * @function GetCreditsByMovie
- * @param {number|string} InMovieID - The unique identifier of the movie.
- * @returns {Promise<Array<{
- *   Name: string,
- *   Character: string,
- *   ProfilePath: string|null
- * }>|undefined>} A promise that resolves to an array of cast members, or undefined if an error occurs.
- */
 export async function GetCreditsByMovie(InMovieID) 
 {
     try {
@@ -557,18 +366,6 @@ export async function GetCreditsByMovie(InMovieID)
     }
 }
 
-/**
- * Fetches the main cast credits for a specific TV show.
- * 
- * @async
- * @function GetCreditsByShow
- * @param {number|string} InTVShowID - The unique identifier of the TV show.
- * @returns {Promise<Array<{
- *   Name: string,
- *   Character: string,
- *   ProfilePath: string|null
- * }>|undefined>} A promise that resolves to an array of cast members, or undefined if an error occurs.
- */
 export async function GetCreditsByShow(InTVShowID) 
 {
     try {
@@ -602,13 +399,6 @@ export async function GetCreditsByShow(InTVShowID)
     }
 }
 
-/** 
- * Public API: Fetches the cast credits for a specific TV show season.
- * @param {string} InTVShowID 
- * @param {number} InSeasonNumber 
- * 
- * @returns {Promise<{ Name: string, Character: string, ProfilePath: string }[]>}
- */
 export async function GetCreditsBySeason(InTVShowID, InSeasonNumber) 
 {
     try {
@@ -642,39 +432,6 @@ export async function GetCreditsBySeason(InTVShowID, InSeasonNumber)
     }
 }
 
-/**
- * Fetches the categorized production crew, main cast, and guest stars for an episode.
- * 
- * @async
- * @function GetCreditsByEpisode
- * @param {number|string} InTVShowID - The unique identifier of the TV show.
- * @param {number|string} InSeasonNumber - The season number.
- * @param {number|string} InEpisodeNumber - The episode number.
- * @returns {Promise<{
- *   Crew: Array<{
- *     Name: string,
- *     Job: string,
- *     KnownForDepartment: string,
- *     ProfilePath: string|null
- *   }>,
- *   Cast: Array<{
- *     IsAdult: boolean,
- *     Gender: number,
- *     ID: number,
- *     Name: string,
- *     Character: string,
- *     ProfilePath: string|null
- *   }>,
- *   GuestStars: Array<{
- *     IsAdult: boolean,
- *     Gender: number,
- *     ID: number,
- *     Name: string,
- *     Character: string,
- *     ProfilePath: string|null
- *   }>
- * }|undefined>} A promise that resolves to the categorized credit lists, or undefined if an error occurs.
- */
 export async function GetCreditsByEpisode(InTVShowID, InSeasonNumber, InEpisodeNumber) 
 {
     try {
@@ -717,21 +474,6 @@ export async function GetCreditsByEpisode(InTVShowID, InSeasonNumber, InEpisodeN
     }
 }
 
-/**
- * Fetches and formats image stills associated with a specific TV show episode.
- * 
- * @async
- * @function GetImagesForEpisode
- * @param {number|string} InTVShowID - The unique identifier of the TV show.
- * @param {number|string} InSeasonNumber - The season number.
- * @param {number|string} InEpisodeNumber - The episode number.
- * @returns {Promise<Array<{
- *   AspectRatio: number,
- *   Height: number,
- *   Width: number,
- *   FilePath: string
- * }>|undefined>} A promise that resolves to an array of episode image artifacts, or undefined if an error occurs.
- */
 export async function GetImagesForEpisode(InTVShowID, InSeasonNumber, InEpisodeNumber) 
 {
     try {
@@ -755,20 +497,6 @@ export async function GetImagesForEpisode(InTVShowID, InSeasonNumber, InEpisodeN
     }
 }
 
-/**
- * Fetches and formats poster imagery associated with a specific TV show season.
- * 
- * @async
- * @function GetImagesForSeason
- * @param {number|string} InTVShowID - The unique identifier of the TV show.
- * @param {number|string} InSeasonNumber - The season number.
- * @returns {Promise<Array<{
- *   AspectRatio: number,
- *   Height: number,
- *   Width: number,
- *   FilePath: string
- * }>|undefined>} A promise that resolves to an array of season poster image assets, or undefined if an error occurs.
- */
 export async function GetImagesForSeason(InTVShowID, InSeasonNumber) 
 {
     try {
@@ -792,18 +520,6 @@ export async function GetImagesForSeason(InTVShowID, InSeasonNumber)
     }
 }
 
-/**
- * Fetches and categorizes all backdrops, posters, and logos available for a TV show.
- * 
- * @async
- * @function GetImagesForShow
- * @param {number|string} InTVShowID - The unique identifier of the TV show.
- * @returns {Promise<{
- *   Backdrops: Array<{ AspectRatio: number, Height: number, Width: number, FilePath: string }>,
- *   Posters: Array<{ AspectRatio: number, Height: number, Width: number, FilePath: string }>,
- *   Logos: Array<{ AspectRatio: number, Height: number, Width: number, FilePath: string }>
- * }|undefined>} A promise that resolves to an object containing grouped TV image assets, or undefined if an error occurs.
- */
 export async function GetImagesForShow(InTVShowID) 
 {
     try {
@@ -843,18 +559,6 @@ export async function GetImagesForShow(InTVShowID)
     }
 }
 
-/**
- * Fetches and categorizes all backdrops, posters, and logos available for a movie.
- * 
- * @async
- * @function GetImagesForMovie
- * @param {number|string} InMovieID - The unique identifier of the movie.
- * @returns {Promise<{
- *   Backdrops: Array<{ AspectRatio: number, Height: number, Width: number, FilePath: string }>,
- *   Posters: Array<{ AspectRatio: number, Height: number, Width: number, FilePath: string }>,
- *   Logos: Array<{ AspectRatio: number, Height: number, Width: number, FilePath: string }>
- * }|undefined>} A promise that resolves to an object containing grouped movie image assets, or undefined if an error occurs.
- */
 export async function GetImagesForMovie(InMovieID) 
 {
     try {

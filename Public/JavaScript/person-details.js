@@ -8,13 +8,6 @@ const showID = urlParams.get('show');
 const seasonNumber = urlParams.get('season');
 const episodeNumber = urlParams.get('episode');
 
-
-
-
-
-//const castContainer = document.getElementById("cast-scroll-container");
-//const seasonContainer = document.getElementById('person-scroll-container');
-
 const backButton = document.getElementById('person-back-to-page-button');
 
 if(movieID) {

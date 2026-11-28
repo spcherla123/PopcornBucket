@@ -2,10 +2,62 @@ body {
     padding: 0px;
     margin: 0px;
     background-color: #ffffff;
+    max-width: 100%;
+    overflow-x: hidden;
+    
 }
 
 #page-body {
     display: flex;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+#header {
+    height: 70px;
+    width: 100%;
+    max-width: 100%;
+    background-color: #ffc400;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    gap:40px;
+    justify-content: space-between; 
+}
+
+
+
+.header-logo {
+   background-color: #00000000;
+   outline-style: none;
+   border-style: none;
+   font-weight: bold;
+   font-size: 30px;
+   height: 80%;
+}
+
+.header-logo:hover {
+   background-color: #ffe17d;
+   color: white;
+   border-radius: 10px;
+   height: 80px;
+
+}
+
+.header-item {
+   background-color: #00000000;
+   outline-style: none;
+   border-style: none;
+   font-weight: bold;
+   font-size: 20px;
+}
+
+.header-item:hover {
+   background-color: #ffe17d;
+   color: white;
+   border-radius: 10px;
+   height: 80px;
+
 }
 
 /* ========================================
@@ -22,9 +74,12 @@ body {
 .search-container input {
     width: 100%;
     padding: 10px 15px;
-    background-color: #ffc400;
-    border: none;
-    outline: none;
+    background-color: #ffffff;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: solid;
+    border-bottom-width: 1px;
     color: black;
     font-size: 18px;
     box-shadow: none;
@@ -40,13 +95,16 @@ body {
 
 .search-container input:focus {
     outline: none;
-    border: none;
-    box-shadow: none;
+     border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: solid;
+    border-bottom-width: 1px;
 }
 
 /* [Daniel] */
 #search-container-strip {
-    background-color: rgb(255, 248, 230);
+    background-color: rgb(255, 255, 255);
     width: 100%;
     margin: 0px;
     
@@ -135,18 +193,33 @@ body {
 /* Arrange the cards into a responsive grid system */
 .movie-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, 135px);
+  gap: 40px;
   padding: 20px;
+}
+
+.movie-card-base {
+  background-color: #1f1f1f00;
+  border-radius: 8px;
+  position: relative;
+  width: 150px;
+  height: 280px;
 }
 
 /* Individual movie card container for home page */
 .movie-card {
   background-color: #1f1f1f00;
   border-radius: 8px;
-
+  position: relative;
   width: 150px;
   height: 280px;
+}
+.movie-card-base a {
+    text-decoration: none;
+    font-size: 18px;
+}
+.movie-card:hover {
+     transform: scale(1.1);
 }
 
 /* Force the backdrop into a proper wide cinematic aspect ratio */
@@ -155,10 +228,72 @@ body {
   height: auto;
   aspect-ratio: 2 / 3;
   border-radius: 8px;
-
+  outline: 1px solid #666362;
   object-fit: cover;
   display: block;
   box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.movie-options-button {
+    background-color: #d6a437;
+    border-radius: 50%;
+    border: none;
+    border-radius: 50%;
+    padding: 0px 0px;
+    width:30px;
+    height:30px;
+    position: absolute;
+    right: -4%;
+    top: -2%;
+    background-image: url('../Resources/CirclesIcon.png');
+    background-size: cover;
+}
+
+.movie-options-button:hover {
+    background-color: #9e751d;
+     transform: scale(1.1);
+}
+
+.movie-options-wrapper {
+    position: absolute;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    top: 0%;
+    left: 0%;
+}
+
+.movie-options-menu {
+    display: none;
+    position: absolute;
+    left: 0%;
+    top: 8%; 
+    margin-top: 5px;
+    background-color: #ffffff;
+    border: 1px solid #444;
+    border-radius: 6px;
+    min-width: 150px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.movie-options-menu.show {
+    display: flex;
+}
+
+.movie-options-menu button {
+    background: none;
+    border: none;
+    color: rgb(52, 52, 52);
+    padding: 10px 14px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.movie-options-menu button:hover {
+    background-color: #616161;
 }
 
 /* Style the title directly below the image */
@@ -171,7 +306,7 @@ body {
 }
 
 .sidebar {
-    background-color: #fffdf7;
+    background-color: #ffffff;
     width: 20%;
     height: 80vh;
     display: block;
