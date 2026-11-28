@@ -46,7 +46,7 @@ window.AddToWatchlist = function(event, movieId) {
 
 window.RateMovie = function(event, movieId) {
     event.stopPropagation();
-    alert("Sharing movie " + movieId);
+    alert("Rating movie " + movieId);
 };
 
 // Search callback function
