@@ -21,7 +21,7 @@ guestLabel.style.display = 'none';
 guestContainer.style.display = 'none';
 
 const bannerContainer = document.getElementById('details-banner-container');
-bannerContainer.style.display = 'initial'
+bannerContainer.style.display = 'flex'
 
 const seasonBannerContainer = document.getElementById('season-details-banner-container');
 seasonBannerContainer.style.display = 'none';
@@ -49,7 +49,7 @@ let images;
 let videos;
 if(movieID) {
     const movie = await TMDB.GetMovieDetails(movieID);
-    backdropImg.src = TMDB.GetImageUrl(movie.BackdropPath, 'w1280');
+    backdropImg.src = TMDB.GetImageUrl(movie.PosterPath, 'w1280');
     
     document.getElementById('details-date-label').textContent = "Release Date:";
     document.getElementById('details-runtime-label').textContent = "Runtime:";

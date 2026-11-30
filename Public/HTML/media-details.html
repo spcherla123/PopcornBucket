@@ -6,6 +6,36 @@
   <link rel="stylesheet" href="../CSS/media-details-style.css">
 </head>
 <body>
+  <div id="header">
+        <div id="header-left">
+            <!-- Popcorn bucket name logo text-->
+            <button id="home-button" class="header-logo" style="text-align: center;"> 
+                <span style="color: #312719;">Popcorn</span> 
+                <span style="color: #e34c4c;">Bucket</span> 
+            </button>   
+
+            <button class="header-item" style="text-align: center;"> 
+                Movies
+            </button>  
+            <button class="header-item" style="text-align: center;"> 
+                TV Shows
+            </button>  
+            
+            <button class="header-item" style="text-align: center;"> 
+                People
+            </button>  
+            <button class="header-item" style="text-align: center;"> 
+                Groups
+            </button>  
+        </div>
+        <div id="header-right">
+            <button class="header-item" style="text-align: center;"> 
+                Login
+            </button>  
+        </div>
+     </div>
+
+
   <div id="details-container">
 
     <!--  Button to return to main page -->
@@ -14,27 +44,32 @@
     <!--  Backround banner that is filled by JavaScript -->
     <div id="details-banner-container">
       <img id="details-backdrop-banner" src="" alt="Movie Backdrop">
+      
+      <div id="details-info">
+        <h1 id="details-title">Loading...</h1>
+        <p id="details-tagline"></p>
+        <div id="details-date-rating-runtime-grid">
+      <p><strong id="details-date-label">Release Date:</strong> <span id="details-date"></span></p>
+      <p><strong id="details-rating-label">Rating:</strong> ⭐ <span id="details-rating"></span></p>
+      <p><strong id="details-runtime-label">Runtime:</strong> <span id="details-runtime"></span></p>
+    </div>
+        <h3>Overview</h3>
+        <p id="details-overview"></p>
+      </div>
     </div>
     
     <div id="season-details-banner-container" class="season-details-banner-container">
       <img id="season-details-blur-backdrop-banner" src="" alt="Movie Backdrop">
       <img id="season-details-backdrop-banner" src="" alt="Movie Backdrop">
+      <!--  Movie title that is filled by JavaScript -->
     </div>
-
-    <!--  Movie title that is filled by JavaScript -->
-    <h1 id="details-title">Loading...</h1>
-    <p id="details-tagline"></p>
+    
     
     <!--  Movie overview that is filled by JavaScript -->
-    <h3>Overview</h3>
-    <p id="details-overview"></p>
+    
 
     <!--  Release date + Rating + RUntime that is filled by JavaScript -->
-    <div id="details-date-rating-runtime-grid">
-      <p><strong id="details-date-label">Release Date:</strong> <span id="details-date"></span></p>
-      <p><strong id="details-rating-label">Rating:</strong> ⭐ <span id="details-rating"></span></p>
-      <p><strong id="details-runtime-label">Runtime:</strong> <span id="details-runtime"></span></p>
-    </div>
+    
 
     <!-- Seasons section for TV shows Section -->
     <h3 id="season-label"> Seasons</h3>
@@ -88,9 +123,20 @@
     <h3 id="images-label">Images</h3>
     <!-- The target container where JavaScript will insert the dynamic cards -->
     <div id="images-scroll-container" class="images-scroll-container"></div>
+</div>
 
-  </div>
+<div id="footer"></div>
 
 <script src="../JavaScript/media-details.js", type="module"></script>
+
+<script>
+  // for footer
+  fetch('footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer').innerHTML = data;
+    });
+</script>
+
 </body>
 </html>

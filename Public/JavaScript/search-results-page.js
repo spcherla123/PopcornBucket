@@ -118,7 +118,7 @@ if(type == 'movies') {
 
         // HTML
         movieCard.innerHTML = `
-                 <a href="media-details.html?movie=${movie.id}" class="movie-link">
+                <a href="media-details.html?movie=${movie.id}" class="movie-link">
                     <div class="movie-card">
                         <img src="${backdropUrl}" alt="${movie.title} Backdrop" class="movie-backdrop-img">
                         <h3 class="movie-title">${movie.title}</h3>

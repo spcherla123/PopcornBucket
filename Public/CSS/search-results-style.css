@@ -211,15 +211,17 @@ body {
   background-color: #1f1f1f00;
   border-radius: 8px;
   position: relative;
-  width: 150px;
-  height: 280px;
+  width: 100%;
+  height: 100%;
 }
+
+.movie-card:hover {
+     transform: scale(1.1);
+}
+
 .movie-card-base a {
     text-decoration: none;
     font-size: 18px;
-}
-.movie-card:hover {
-     transform: scale(1.1);
 }
 
 /* Force the backdrop into a proper wide cinematic aspect ratio */
@@ -257,17 +259,17 @@ body {
 .movie-options-wrapper {
     position: absolute;
     z-index: 10;
-    width: 100%;
-    height: 100%;
-    top: 0%;
-    left: 0%;
+    width: 0%;
+    height: 0%;
+    right: -4%;
+    top: -2%;
 }
 
 .movie-options-menu {
     display: none;
     position: absolute;
-    left: 0%;
-    top: 8%; 
+    left: -150px;
+    top: 25px; 
     margin-top: 5px;
     background-color: #ffffff;
     border: 1px solid #444;
@@ -276,6 +278,7 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     overflow: hidden;
     flex-direction: column;
+    pointer-events: auto; 
 }
 
 .movie-options-menu.show {
@@ -290,6 +293,7 @@ body {
     text-align: left;
     cursor: pointer;
     font-size: 14px;
+    pointer-events: auto; 
 }
 
 .movie-options-menu button:hover {
