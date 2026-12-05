@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Search Results</title>
     <link rel="stylesheet" href="../CSS/search-results-style.css">
+    <link rel="stylesheet" href="../CSS/common-elements-style.css">
+
     <!--<link rel="stylesheet" href="../CSS/common-elements-style.css">-->
 
 </head>
@@ -31,6 +33,9 @@
             <button class="header-item" style="text-align: center;"> 
                 Groups
             </button>  
+            <button id="header-theme-button" class="header-item" style="text-align: center;" onclick="OnHeaderButtonPressed(event, 'theme')">
+                Theme
+            </button>  
         </div>
         <div id="header-right">
             <button class="header-item" style="text-align: center;"> 
@@ -47,7 +52,7 @@
             <input type="text" id="movieSearch" placeholder="Search movies..." onkeydown="searchMovies(event)">
         </div> 
     </div> 
-
+    
     <div id="page-body">
         <div class="sidebar">
             <div class="sidebar-header"> Search Results </div>

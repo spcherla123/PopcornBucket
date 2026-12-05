@@ -1,6 +1,7 @@
 import * as TMDB from './tmdb_wrapper.js';
+import * as Utils from './utils.js';
 
-
+Utils.SetupMediaCards();
 
 function searchMovies(event) {
 
@@ -25,7 +26,6 @@ document.getElementById('movieSearch').addEventListener('keydown', searchMovies)
 try {
     const movies = await TMDB.GetTrendingAll();
 
-
     const grid = document.getElementById('trending-all-grid');
     grid.innerHTML = ''; // Clear out any old text
     
@@ -39,22 +39,10 @@ try {
         // use a fallback image in case the movie doesn't have a backdrop
         const backdropUrl = TMDB.GetImageUrl(movie.PosterPath);
 
-        let htmlPage = "";
-        if(movie.MediaType == 'movie') {
-            htmlPage =`media-details.html?movie=${movie.ID}`
-        }
-        else if(movie.MediaType == 'tv') {
-            htmlPage =`media-details.html?show=${movie.ID}`
-        }
+       
         // 3. Inject the wide backdrop image and the title underneath
-        movieCard.innerHTML = `
-            <a href="${htmlPage}" class="movie-link">
-                <img src="${backdropUrl}" alt="${movie.TitleOrName} Backdrop" class="movie-backdrop-img">
-                <h3 class="movie-title">${movie.TitleOrName}</h3>
-            </a>
-        `;
-
-        // 4. Throw it onto your webpage grid
+        movieCard.innerHTML = Utils.CreateMediaCard(movie.ID, movie.TitleOrName, backdropUrl);
+    
         grid.appendChild(movieCard);
     });
 } catch (error) {
@@ -79,12 +67,7 @@ try {
         const backdropUrl = TMDB.GetImageUrl(movie.PosterPath);
 
         // 3. Inject the wide backdrop image and the title underneath
-        movieCard.innerHTML = `
-            <a href="media-details.html?movie=${movie.ID}" class="movie-link">
-              <img src="${backdropUrl}" alt="${movie.Title} Backdrop" class="movie-backdrop-img">
-              <h3 class="movie-title">${movie.Title}</h3>
-            </a>
-        `;
+        movieCard.innerHTML = Utils.CreateMediaCard(movie.ID, movie.Title, backdropUrl);
 
         // 4. Throw it onto your webpage grid
         grid.appendChild(movieCard);

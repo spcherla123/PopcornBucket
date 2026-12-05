@@ -1,4 +1,6 @@
 import * as TMDB from '../JavaScript/tmdb_wrapper.js';
+import * as Utils from '../JavaScript/utils.js';
+
 
 // Gather URL params
 const urlParams = new URLSearchParams(window.location.search);
@@ -7,47 +9,27 @@ const query = urlParams.get('query');
 // Ensure that the page param is read as a number
 const page = Number(urlParams.get('page')); 
 
-// Set events
-//
-// This event opens the media options floating menu (Add to watchlist and rate) 
-window.OnMovieOptionsPressed = function(event, movieId) {
-    // Mark this event as handled 
-    event.stopPropagation();
+Utils.SetupMediaCards();
 
-    // Get the menu element as a sibling of the options button
-    const currentMenu = event.currentTarget.nextElementSibling;
-    const isAlreadyOpen = currentMenu.classList.contains('show');
+ window.OnHeaderButtonPressed = function(event, buttonName) {
+        event.stopPropagation();
 
-    // Hide all other open floating menus
-    document.querySelectorAll('.movie-options-menu.show').forEach(menu => {
-        menu.classList.remove('show');
-    });
+        if(buttonName == 'theme') {
+            const htmlElement = document.documentElement;
+            const currentTheme = htmlElement.getAttribute('data-theme');
+    
+            // Toggle between 'dark' and default (light)
+            if (currentTheme === 'dark') {
+                htmlElement.removeAttribute('data-theme');
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+            }
+        }
+        else {
+            alert("Pressed menu button: " + buttonName );
+        }
+    };
 
-    // Show the menu if its not already
-    if(!isAlreadyOpen) {
-        currentMenu.classList.add('show');
-    }
-
-   // alert("Options pressed for movie ID: " + movieId);
-};
-
-// Hide the floating menus if user clicks in a blank space.
-window.addEventListener('click', () => {
-    document.querySelectorAll('.movie-options-menu.show').forEach(menu => {
-        menu.classList.remove('show');
-    });
-});
-
-// Placeholder event functions for the media options
-window.AddToWatchlist = function(event, movieId) {
-    event.stopPropagation();
-    alert("Added movie " + movieId + " to watchlist!");
-};
-
-window.RateMovie = function(event, movieId) {
-    event.stopPropagation();
-    alert("Rating movie " + movieId);
-};
 
 // Search callback function
 // Runs when the user enters something into the search bar
@@ -117,22 +99,7 @@ if(type == 'movies') {
             : fallbackUrl;
 
         // HTML
-        movieCard.innerHTML = `
-                <a href="media-details.html?movie=${movie.id}" class="movie-link">
-                    <div class="movie-card">
-                        <img src="${backdropUrl}" alt="${movie.title} Backdrop" class="movie-backdrop-img">
-                        <h3 class="movie-title">${movie.title}</h3>
-                    </div>
-                </a>
-            
-                <div class="movie-options-wrapper">
-                    <button class="movie-options-button" onclick="OnMovieOptionsPressed(event, ${movie.id})"> </button>
-                    <div class="movie-options-menu"> 
-                        <button onclick="AddToWatchlist(event, ${movie.id})"> Add to Watchlist </button>
-                        <button onclick="RateMovie(event, ${movie.id})"> Rate </button>
-                    </div>
-                </div>
-        `;
+        movieCard.innerHTML = Utils.CreateMediaCard(movie.id, movie.title, backdropUrl);
 
         // 4. Throw it onto your webpage grid
         grid.appendChild(movieCard);
