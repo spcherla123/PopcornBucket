@@ -24,35 +24,7 @@ div {
 
 body {
     font-family: "Raleway", inter, arial;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    background-color: #FFD447; /* Or background-image: url('inner-bg.jpg'); */
-  
-}
-
-.SignUp {
-    width: 90px;
-    height: 25px;
-    background-color: #C62828;
-
-    position: absolute;
-    top: 20px;
-    right: 20px;
-
-    border-radius: 10px;
-}
-
-.LogIn {
-    width: 90px;
-    height: 25px;
-    background-color: #C62828;
-
-    position: absolute;
-    top: 20px;
-    right: 120px;
-
-    border-radius: 10px;
+    background-color: #FFD447;
 }
 
 .SearchBar {
@@ -127,23 +99,29 @@ body {
 
 /* Menu button */
 .menu-button {
-    background-color: #d62828;
-    color: black;
+    background-color: #C62828;
+    color: white;
+    padding: 14px 20px;
+    margin: 8px;
     border: none;
-    border-radius: 20px;
-    padding: 5px 18px;
-    font-size: 25px;
     cursor: pointer;
+    width: 180px;
+    border-radius: 15px;
+    font-size: 16px;
+    position:absolute;
+    top:-25px;
+    left:-35px;
 }
+
 
 /* Dropdown menu */
 .dropdown-content {
     display: none;
     position: absolute;
-    left: 0;
-    top: 100%;
-    background-color: #ffc400;
-    min-width: 180px;
+    left: -26px;
+    top: 30px;
+    background-color: #C62828;
+    width: 180px;
     border-radius: 5px;
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
     z-index: 1000;
@@ -152,8 +130,8 @@ body {
 /* Dropdown links */
 .dropdown-content a {
     display: block;
-    padding: 12px 16px;
-    color: black;
+    padding: 14px 20px;
+    color: white;
     text-decoration: none;
     font-size: 18px;
 }

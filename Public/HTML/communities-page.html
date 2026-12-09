@@ -5,9 +5,11 @@
     <meta charset="utf-8" />
     <title>Communities / Groups</title>
 
-    <link rel="stylesheet" href="../CSS/groups-and-ratings.css">
+    <link rel="stylesheet" href="../CSS/communities-page-style.css">
      
 </head>
+
+
 <body>
     <div id="sidebar">
         <h3>Communities</h3>
@@ -15,21 +17,8 @@
     </div>
 
     <div id="feed-container">
-        <div class="header-section">
-            <div class="profile-container">
-                <div class="profile-section" id="profile-widget">
-                    <div class="profile-avatar" id="display-avatar">👤</div>
-                    <h2 id="display-username">Movie Fan</h2>
-                    <p id="post-count-display">0 Posts</p>
-                </div>
-                <div class="profile-dropdown" id="dropdown-menu"> 
-                    <a href="home.html">🏠 Home Page</a>
-                    <a href="Movie Rating 2.0.html">🍿 Rating Page</a>
-                </div>
-            </div>
-        </div>
-
         <h2 id="current-group-title">Select a Community</h2>
+
         <div id="post-form-container" style="display: none;">
             <div class="form-group">
                 <textarea id="post-content" placeholder="Share your thoughts in this community"></textarea>
@@ -38,11 +27,12 @@
         </div>
 
         <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;" />
+
         <div id="posts-feed"></div>
     </div>
 
 
-    <script src="../JavaScript/groups-and-ratings.js"></script>
+    <script src="../JavaScript/communities-page.js"></script>
 
 
 </body>

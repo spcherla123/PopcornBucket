@@ -9,7 +9,7 @@
 }
 
 [data-theme="dark"] {
-    --bg-color: #00000000;
+    --bg-color: #000000;
     --text-color: #ffffffff;
     --accent-color: #ffc400;
 }
