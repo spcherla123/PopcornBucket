@@ -1,0 +1,77 @@
+body{
+    font-family: 'Arial', sans-serif;
+    background-color: white;
+    margin: 1;
+    padding: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+div {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: whitesmoke ;
+    text-align: center;
+}
+
+main {
+    margin: 2rem;
+    text-align: center;
+}
+
+.watchingbtn {
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: left;
+}
+
+.watchedbtn {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+input {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border-radius: 20px;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#MoviesGrid {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.movie-card {
+    width: calc(25% - 20px);
+    margin: 10px;
+    text-align: center;
+}
+
+.movie-card img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media screen and (max-width: 1200px) {
+    .movie-card {
+        width: calc(33.33% - 20px);
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .movie-card {
+        width: calc(50% - 20px);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .movie-card {
+        width: calc(100% - 20px);
+    }
+}

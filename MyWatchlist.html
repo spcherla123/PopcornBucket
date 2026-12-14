@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+<title>Wachlists</title>
+<link rel="stylesheet" href="MyWatchlistCSS.css">
+</head>
+<body>
+<h1>Wachlsits</h1>
+
+ <div class="SignUp"><a href="SignUp.html">Sign Up</a></div>
+    <div class="LogIn"><a href="LogIn.html">Log In</a></div>
+    <div class="Home"><a href="PopcornBucket.html">Home</a></div>
+
+    <div class="dropdown"></div>
+    <button class="menu-button">Menu ▼</button>
+
+<h3>Enter what movies/series you want to watch.</h3>
+<input type="text" id="watchingInput" placeholder="Enter here">
+<button class="watchingbtn" onclick="addWatchingMedia()">Add</button>
+
+<ul id="watchingList"></ul>
+
+
+<h3>Enter what movies/series you have watched.</h3>
+<input type="text" id="watchedInput" placeholder="Enter here">
+<button class="watchedbtn" onclick="addWatchedMedia()">Add</button>
+
+<ul id="watchedList"></ul>
+
+
+</div>
+<script src="WatchlistJscript.js"></script>
+    
+</body>
+</html>
