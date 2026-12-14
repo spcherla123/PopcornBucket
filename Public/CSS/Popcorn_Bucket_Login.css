@@ -3,31 +3,49 @@
     box-sizing: border-box;
 }
 
+.welcome {
+    background-color: black;
+    width: 100%;
+    height: 100%;
+
+    height: 70px;
+    width: 100%;
+    max-width: 100%;
+    background-color: var(--bg-color);
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    gap: 0px;
+    justify-content: space-between; 
+}
+
 /* Main Login and Register buttons */
 .startup {
-    background-color: #C62828;
-    color: white;
+    background-color: var(--bg-color);/* #C62828;*/
+    color: var(--text-color);
     padding: 14px 20px;
     margin: 8px;
     border: none;
     cursor: pointer;
-    width: 180px;
+    width: 100px;
     border-radius: 15px;
     font-size: 16px;
-    position:absolute;
+    position:relative;
     top:0;
-    right:200px;
+    height: 100%;
 }
+
+
 
 .startup.secondary {
-    background-color: #C62828;
-    position:absolute;
+    background-color: var(--bg-color);
+    position:relative;
     top:0;
-    right:0;
 }
 
-button:hover {
+.startup:hover {
     opacity: 0.8;
+    background-color: var(--bg-surface);
 }
 
 /* Modal background overlay */
@@ -55,7 +73,7 @@ button:hover {
 /* Modal content */
 .info {
     position: relative;
-    background-color: white;
+    background-color: var(--bg-color);
     width: 100%;
     max-width: 420px;
     max-height: calc(100vh - 40px);
@@ -70,7 +88,7 @@ button:hover {
 
 .info h2 {
     text-align: center;
-    color: crimson;
+    color: rgb(198, 32, 66);
 }
 
 .info h3 {
@@ -118,13 +136,13 @@ input {
 
 input:focus {
     outline: none;
-    border-color: crimson;
+    border-color: var(--accent-color)/*crimson*/;
     box-shadow: 0 0 0 2px rgba(220, 20, 60, 0.12);
 }
 
 /* Form submit button */
 .submit-button {
-    background-color: crimson;
+    background-color: var(--accent-color);
     color: white;
     padding: 14px;
     margin-top: 12px;
@@ -165,7 +183,7 @@ input:focus {
 .text-button {
     border: none;
     background: none;
-    color: crimson;
+    color: var(--accent-color);
     font-weight: bold;
     text-decoration: underline;
     cursor: pointer;
@@ -194,6 +212,7 @@ input:focus {
         opacity: 1;
     }
 }
+
 
 /* Mobile screen adjustments */
 @media (max-width: 480px) {

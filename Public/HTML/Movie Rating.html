@@ -3,13 +3,21 @@
 <head>
     <meta charset="utf-8" />
     <title>Movie Watchlist</title>
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
     <style>
         body {
+ 
+            margin: 0;
+        }
+
+        #main-page {
             font-family: Arial, sans-serif;
-            background-color: red;
+            background-color: var(--bg-color);
             color: white;
             padding: 30px;
-            margin: 0;
         }
 
         .header-section {
@@ -107,8 +115,8 @@
             margin-bottom: 50px;
         }
 
-        .movie-card {
-            background-color: yellow;
+        .movie-rating-card {
+            background-color: var(--accent-color);
             padding: 20px;
             border-radius: 8px;
             width: 300px;
@@ -170,119 +178,64 @@
             margin-top: 10px;
         }
     </style>
+
+    <link rel="stylesheet" href="../CSS/common-elements-style.css">
+    <link rel="stylesheet" href="../CSS/header-footer-style.css">
 </head>
 <body>
+    <div id="header"></div>
 
-    <div class="header-section">
-        <div class="profile-container">
-            <div class="profile-section" id="profile-widget">
-                <div class="profile-avatar">👤</div>
-                <h2>Movie Fan </h2>
-                <p>Navigation</p>
+    <div id="main-page">
+        <div class="header-section">
+            <div class="profile-container">
+                <div class="profile-section" id="profile-widget">
+                    <div class="profile-avatar">👤</div>
+                    <h2>Movie Fan </h2>
+                    <p>Navigation</p>
+                </div>
+                <div class="profile-dropdown" id="dropdown-menu">
+                    <a href="PopcornBucket.html">🏠 Home Page</a>
+                    <a href="communities-page.html">💬 Community Page</a>
+                </div>
             </div>
-            <div class="profile-dropdown" id="dropdown-menu">
-                <a href="index.html">🏠 Home Page</a>
-                <a href="community.html">💬 Community Page</a>
+        </div>
+        
+        <h2 class="section-title">🎬 Rated Movies</h2>
+        <div class="watchlist-container" id="rated-container">
+        </div>
+
+        <h2 class="section-title">🍿 Unrated Movies</h2>
+        <div class="watchlist-container" id="unrated-container">
+            <div class="movie-rating-card" data-id="movie-123">
+                <h1>Super Man</h1>
+                <div class="star-rating">
+                    <span class="popcorn" data-value="1">🍿</span>
+                    <span class="popcorn" data-value="2">🍿</span>
+                    <span class="popcorn" data-value="3">🍿</span>
+                    <span class="popcorn" data-value="4">🍿</span>
+                    <span class="popcorn" data-value="5">🍿</span>
+                </div>
+                <p class="rating-display">No Rating Yet</p>
+                <button class="reset-btn">Reset Rating</button>
+            </div>
+
+            <div class="movie-rating-card" data-id="movie-321">
+                <h1>Inception</h1>
+                <div class="star-rating">
+                    <span class="popcorn" data-value="1">🍿</span>
+                    <span class="popcorn" data-value="2">🍿</span>
+                    <span class="popcorn" data-value="3">🍿</span>
+                    <span class="popcorn" data-value="4">🍿</span>
+                    <span class="popcorn" data-value="5">🍿</span>
+                </div>
+                <p class="rating-display">No Rating Yet</p>
+                <button class="reset-btn">Reset Rating</button>
             </div>
         </div>
     </div>
-    
-    <h2 class="section-title">🎬 Rated Movies</h2>
-    <div class="watchlist-container" id="rated-container">
-    </div>
 
-    <h2 class="section-title">🍿 Unrated Movies</h2>
-    <div class="watchlist-container" id="unrated-container">
-        <div class="movie-card" data-id="movie-123">
-            <h1>Movie 1</h1>
-            <div class="star-rating">
-                <span class="popcorn" data-value="1">🍿</span>
-                <span class="popcorn" data-value="2">🍿</span>
-                <span class="popcorn" data-value="3">🍿</span>
-                <span class="popcorn" data-value="4">🍿</span>
-                <span class="popcorn" data-value="5">🍿</span>
-            </div>
-            <p class="rating-display">No Rating Yet</p>
-            <button class="reset-btn">Reset Rating</button>
-        </div>
+    <div id="footer"></div>
+    <script src="../JavaScript/ratings-page.js", type="module"></script>
 
-        <div class="movie-card" data-id="movie-321">
-            <h1>Movie 2</h1>
-            <div class="star-rating">
-                <span class="popcorn" data-value="1">🍿</span>
-                <span class="popcorn" data-value="2">🍿</span>
-                <span class="popcorn" data-value="3">🍿</span>
-                <span class="popcorn" data-value="4">🍿</span>
-                <span class="popcorn" data-value="5">🍿</span>
-            </div>
-            <p class="rating-display">No Rating Yet</p>
-            <button class="reset-btn">Reset Rating</button>
-        </div>
-    </div>
-
-    <script>
-
-        const profileWidget = document.getElementById('profile-widget');
-        const dropdownMenu = document.getElementById('dropdown-menu');
-
-        profileWidget.addEventListener('click', (event) => {
-    event.stopPropagation(); 
-    dropdownMenu.classList.toggle('show');
-});
-
-        window.addEventListener('click', () => {
-            if(dropdownMenu.classList.contains('show')) {
-                dropdownMenu.classList.remove('show');
-            }
-        });
-
-                         const ratedContainer = document.getElementById('rated-container');
-                 const unratedContainer = document.getElementById('unrated-container');
-
-                 document.querySelectorAll('.movie-card').forEach(card => {
-                 const stars = card.querySelectorAll('.star-rating .popcorn');
-                 const movieID = card.getAttribute('data-id');
-                 const display = card.querySelector('.rating-display');
-                 const resetBtn = card.querySelector('.reset-btn');
-
-                 const savedRating = localStorage.getItem(`rating_${movieID}`);
-
-                 if (savedRating) {
-                 updateStars(stars, savedRating);
-                 display.textContent = `Rated: ${savedRating}/5`;
-                 ratedContainer.appendChild(card);
-                 } else {
-                 unratedContainer.appendChild(card);
-                 }
-
-                 stars.forEach(star => {
-                 star.addEventListener('click', () => {
-                 const value = star.getAttribute('data-value');
-                 localStorage.setItem(`rating_${movieID}`, value);
-                 updateStars(stars, value);
-                 display.textContent = `Rated: ${value}/5`;
-                 ratedContainer.appendChild(card);
-                 });
-                 });
-
-                 resetBtn.addEventListener('click', () => {
-                 localStorage.removeItem(`rating_${movieID}`);
-                 updateStars(stars, 0);
-                 display.textContent = "No Rating Yet";
-                 unratedContainer.appendChild(card);
-                 });
-                 });
-
-                 function updateStars(stars, rating) {
-    stars.forEach(star => {
-        const val = star.getAttribute('data-value');
-        if (val <= rating) {
-            star.classList.add('active');
-        } else {
-            star.classList.remove('active');
-        }
-    });
-}
-    </script>
 </body>
 </html>

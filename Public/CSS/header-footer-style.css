@@ -1,4 +1,4 @@
-#homepage-header-container h1 {
+/*#homepage-header-container h1 {
     font-family: "Raleway", inter, arial;
     text-align: center;
     font-size: 70px;
@@ -24,7 +24,7 @@
 
 #homepage-header-container body {
     font-family: "Raleway", inter, arial;
-    /*background-color: #FFD447;*/
+  
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -126,7 +126,7 @@ header {
 }
 
 /* Dropdown container */
-.dropdown {
+/*.dropdown {
     position: absolute;
     top: 25px;
     left: 35px;
@@ -135,7 +135,7 @@ header {
 }
 
 /* Menu button */
-.menu-button {
+/*.menu-button {
     background-color: #d6282800;
     color: rgb(209, 29, 29);
     border: none;
@@ -146,7 +146,7 @@ header {
 }
 
 /* Dropdown menu */
-.dropdown-content {
+/*.dropdown-content {
     display: none;
     position: absolute;
     left: 0;
@@ -159,7 +159,7 @@ header {
 }
 
 /* Dropdown links */
-.dropdown-content a {
+/*.dropdown-content a {
     display: block;
     padding: 12px 16px;
     color: black;
@@ -171,7 +171,7 @@ header {
 
 
 /* Show dropdown */
-.dropdown:hover .dropdown-content {
+/*.dropdown:hover .dropdown-content {
     display: block;
 }
 
@@ -204,7 +204,7 @@ header {
     left: 175px;
 
     border-radius: 10px;
-}
+}*/
 
 footer {
     display: flex;
@@ -214,6 +214,7 @@ footer {
   text-align: center;
   padding: 40px 20px 24px;
   gap: 24px;
+  background-color: var(--bg-footer);
 }
 
 #tmdb-logo {
@@ -247,4 +248,43 @@ footer {
 
 #tmdb-logo:hover {
   opacity: 0.8;
+}
+
+
+.link-column-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center; 
+    align-items: flex-start;     
+    gap: 1rem;         
+    width: 100%;    
+    padding: 20px;
+}
+
+.link-column-title {
+    text-decoration: none;
+    font-size: 18px;
+    color:  var(--text-color);
+    font-weight: bolder;
+    font-family: "Raleway", inter, arial;
+}
+
+.link-column {
+    display: flex;
+    align-items: self-start;
+    flex-direction: column;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.link-column a {
+    font-family: "Raleway", inter, arial;
+    text-decoration: none;
+    font-size: 18px;
+    color:  var(--text-subtle);
+}
+
+.link-column a:hover {
+    text-decoration: underline
+
 }

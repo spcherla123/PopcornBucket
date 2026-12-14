@@ -1,15 +1,21 @@
 body {
+    margin: 0px;
+}
+
+#main-page {
     font-family: Arial, sans-serif;
     margin: 0;
     display: flex;
     height: 100vh;
-    background: yellow;
-    color: darkgrey;
+    width: 100%;
+    background: var(--bg-color);
+    color: var(--text-color);;
+    padding: 0px;
 }
 
 #sidebar {
     width: 250px;
-    background: #ff0000;
+    background: var(--bg-surface);
     padding: 20px;
     border-right: 1px solid #333;
 }

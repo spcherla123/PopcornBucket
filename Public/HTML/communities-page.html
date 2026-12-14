@@ -4,35 +4,55 @@
 <head>
     <meta charset="utf-8" />
     <title>Communities / Groups</title>
-
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
     <link rel="stylesheet" href="../CSS/communities-page-style.css">
+    <link rel="stylesheet" href="../CSS/common-elements-style.css">
+    <link rel="stylesheet" href="../CSS/header-footer-style.css">
+
+
      
 </head>
 
 
 <body>
-    <div id="sidebar">
-        <h3>Communities</h3>
-        <div id="group-list"></div>
-    </div>
+    <div id="header"></div>
 
-    <div id="feed-container">
-        <h2 id="current-group-title">Select a Community</h2>
+    <div id="large-search-container-strip">  
+        <!-- The actual search bar -->
+        <div class="large-search-container">
+            <input type="text" id="movieSearch" placeholder="Search movies..." onkeydown="searchMovies(event)">
+        </div> 
+    </div> 
 
-        <div id="post-form-container" style="display: none;">
-            <div class="form-group">
-                <textarea id="post-content" placeholder="Share your thoughts in this community"></textarea>
-            </div>
-            <button onclick="createNewPost()">Post to Community</button>
+    <div id="main-page">
+        <div id="sidebar">
+            <h3>Communities</h3>
+            <div id="group-list"></div>
         </div>
 
-        <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;" />
+        <div id="feed-container">
+            <h2 id="current-group-title">Select a Community</h2>
 
-        <div id="posts-feed"></div>
+            <div id="post-form-container" style="display: none;">
+                <div class="form-group">
+                    <textarea id="post-content" placeholder="Share your thoughts in this community"></textarea>
+                </div>
+                <button onclick="createNewPost(event)">Post to Community</button>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;" />
+
+            <div id="posts-feed"></div>
+        </div>
     </div>
 
+    <div id="footer"></div>
 
-    <script src="../JavaScript/communities-page.js"></script>
+
+    <script src="../JavaScript/communities-page.js", type="module"></script>
 
 
 </body>

@@ -8,14 +8,18 @@
     <link rel="stylesheet" href="../CSS/common-elements-style.css">
 
     <!--<link rel="stylesheet" href="../CSS/common-elements-style.css">-->
-
+    <script>
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
 </head>
 
 <body>
-     <div id="header">
-        <div id="header-left">
+     <div id="header"></div>
+     <!--<div id="header">
+        <div id="header-left">-->
             <!-- Popcorn bucket name logo text-->
-            <button id="home-button" class="header-logo" style="text-align: center;"> 
+             <!--<button id="home-button" class="header-logo" style="text-align: center;"> 
                 <span style="color: #312719;">Popcorn</span> 
                 <span style="color: #e34c4c;">Bucket</span> 
             </button>   
@@ -42,13 +46,13 @@
                 Login
             </button>  
         </div>
-     </div>
+     </div>-->
 
     <!-- Container that holds the search bar strip (the white background behind the -->
     <!-- the actual seach bar). -->
-    <div id="search-container-strip">  
+    <div id="large-search-container-strip">  
         <!-- The actual search bar -->
-        <div class="search-container">
+        <div class="large-search-container">
             <input type="text" id="movieSearch" placeholder="Search movies..." onkeydown="searchMovies(event)">
         </div> 
     </div> 
@@ -98,7 +102,6 @@
     <script src="../JavaScript/search-results-page.js", type="module"></script>
 
     <script>
-   
 
         // for footer
         fetch('footer.html')

@@ -102,7 +102,7 @@ body
 }
 
 #details-title {
-  color: #000000;
+  color: var(--text-color);
   margin: 0;
   font-family: sans-serif;
   position: relative;
@@ -111,11 +111,11 @@ body
 /* Sets the max size of the details page */
 #details-container 
 { 
-  color: black;
+  color: var(--text-color);
   max-width: 100%; 
   margin: 0; 
   padding: 20px;
-  background-color: rgb(255, 255, 255);
+  background-color: var(--bg-color)
 }
 
 #details-banner-container {

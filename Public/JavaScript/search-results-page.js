@@ -9,51 +9,29 @@ const query = urlParams.get('query');
 // Ensure that the page param is read as a number
 const page = Number(urlParams.get('page')); 
 
+Utils.SetupHeader();
 Utils.SetupMediaCards();
+Utils.SetupLargeSearch();
+
+function ToggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+}
 
  window.OnHeaderButtonPressed = function(event, buttonName) {
         event.stopPropagation();
 
         if(buttonName == 'theme') {
-            const htmlElement = document.documentElement;
-            const currentTheme = htmlElement.getAttribute('data-theme');
-    
-            // Toggle between 'dark' and default (light)
-            if (currentTheme === 'dark') {
-                htmlElement.removeAttribute('data-theme');
-            } else {
-                htmlElement.setAttribute('data-theme', 'dark');
-            }
+            ToggleTheme();
         }
         else {
             alert("Pressed menu button: " + buttonName );
         }
     };
 
-
-// Search callback function
-// Runs when the user enters something into the search bar
-function searchMovies(event) {
-
-    // Check if the Enter key was pressed
-    if (event.key === "Enter") {
-
-        let searchText = document.getElementById("movieSearch").value;
-
-        if (searchText.trim() === "") 
-        {
-            alert("Please enter a movie name.");
-
-        } else {
-
-            //alert("You searched for: " + searchText);
-            window.location.href = `../HTML/search-results-page.html?type=movies&query=${searchText}&page=1`;
-        }
-    }
-}
-
-// Subscribe to the search bars keydown event to search when user presses enter
-document.getElementById('movieSearch').addEventListener('keydown', searchMovies);
 
 //-----------------------------------------------------------------------------------------------------------------------
 // Set up page elements

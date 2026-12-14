@@ -22,29 +22,168 @@ div {
     font-size: 20px;
 }
 
-body {
+.main-page-container {
     font-family: "Raleway", inter, arial;
     background-color: #FFD447;
+    color: var(--text-color);
+    
+    width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  
+  /*Obnoxious color to show something is not formated right*/
+  
+  /* Centers text or elements inside this inner box */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .SearchBar {
     width: 180px;
     height: 25px;
     background-color: #C62828;
-
-    position: absolute;
-    
     left: 350px;
+    
+}
 
-    border-radius: 10px;
+.search-container {
+    width: 100%;
+    text-align: center;
+    margin: 0px;
+    top: 0; /* Distance from the top of the viewport when it sticks */
+    z-index: 1; /* Keeps it above other content */
+    box-shadow:rgb(0, 0, 0);
+    
+}
+
+.search-container input {
+    
+    width: 100%;
+    padding: 10px 15px;
+    background-color: #ffc400;
+    border: none;
+    outline: none;
+
+    color: black;
+    font-size: 18px;
+    box-shadow: none;
+     position: sticky;
+    top: 0; /* Distance from the top of the viewport when it sticks */
+    z-index: 1; /* Keeps it above other content */
+    transition: transform 0.2s ease-in-out;
+}
+
+.search-container input:hover {
+    transform: scale(1.1);
+}
+
+.search-container input::placeholder {
+    color: #d62828;
+    opacity: 1;
+}
+
+.search-container input:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+}
+
+#search-container-strip {
+    background-color: rgba(255, 255, 255, 0);
+    width: 100%;
+    margin: 10px;
+
+    position: sticky;
+    top: 0; /* Distance from the top of the viewport when it sticks */
+    z-index: 1; /* Keeps it above other content */
+}
+
+#profile-icon {
+    background-color: var(--accent-color);/* #C62828;*/
+    color: var(--text-color);
+    padding: 17px 20px 20px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    position:relative;
+    height: 80%;
+    display: inline-block;
+    aspect-ratio: 1/ 1;;
+    text-align: center;
+}
+
+#profile-name {
+     background-color: var(--bg-color);/* #C62828;*/
+    color: var(--text-color);
+    padding: 14px 20px;
+    margin: 8px;
+    border: none;
+    cursor: pointer;
+    width: 180px;
+    border-radius: 15px;
+    font-size: 16px;
+    position:relative;
+    top:0;
+    height: 100%;
+    text-align: left;
+    
+}
+
+.white-strip {
+    background-color: var(--bg-color);
+    padding: 20px;
+    
+    margin-top: 0px;
+    margin-left: 0;
+    margin-right: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    padding: 30px;
+}
+
+.popular-strip {
+    background-color: var(--accent-color);
+    padding: 20px;
+    
+    margin-top: 0px;
+    margin-left: 0;
+    margin-right: 0;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    padding: 30px;
+
+      background: repeating-linear-gradient(
+    -70deg,
+    #ffc400,          /* Dark background color */
+    #ffc400 40px,     /* End of dark stripe */
+    #FFD447 40px,     /* Start of lighter streak */
+    #FFD447 80px      /* End of lighter streak */
+  );
+
+  
 }
 
 .Menu {
     width: 90px;
     height: 25px;
-    background-color: #C62828;
 
-    position: absolute;
+    background-color: var(--bg-color);
+    position: relative;
     top: 20px;
     left: 25px;
 
@@ -61,6 +200,8 @@ body {
     left: 175px;
 
     border-radius: 10px;
+
+    
 }
 
 .MoviesPlaceholder .outline-box {
@@ -99,8 +240,8 @@ body {
 
 /* Menu button */
 .menu-button {
-    background-color: #C62828;
-    color: white;
+    background-color: var(--bg-color);;
+    color: var(--text-color);;
     padding: 14px 20px;
     margin: 8px;
     border: none;
@@ -120,7 +261,7 @@ body {
     position: absolute;
     left: -26px;
     top: 30px;
-    background-color: #C62828;
+    background-color: var(--bg-color);
     width: 180px;
     border-radius: 5px;
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
@@ -176,23 +317,45 @@ body {
     box-shadow: none;
 }
 
+
+.title-container {
+    background: repeating-linear-gradient(
+    85deg,
+    #ffc400,          /* Dark background color */
+    #ffc400 40px,     /* End of dark stripe */
+    #FFD447 40px,     /* Start of lighter streak */
+    #FFD447 80px      /* End of lighter streak */
+  );
+  width: 100%;
+  height: 100%;
+
+}
+
+
+.movie-grid {
+  display: flex;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
 .movie-scroll-container {
   display: flex;
   gap: 16px;
   overflow-x: auto;
-  padding: 20px;
+  padding: 30px 20px 20px 20px;
   margin-left: 0;
   margin-right: 0;
-
-
-  width: 100%;
+  width: 80%;
   box-sizing: border-box;
-  background-color: #ffc400;
+ background-color: #ffc40000;
   
+  scrollbar-width: thin;                  /* Options: auto | thin | none */
+  scrollbar-color: #7a716086 #dff0ea00;       /* thumb-color track-color */
   /* Hide scrollbar for IE, Edge and Firefox */
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
-  box-shadow: 0 4px 20px rgba(27, 16, 0, 0.521);
+  /*-ms-overflow-style: none;  /* IE and Edge */
+  /*scrollbar-width: none;  /* Firefox */
+  /*box-shadow: 0 4px 20px rgba(27, 16, 0, 0.521);*/
 }
 
 /* Hides the scrollbar track for Chrome, Safari, and Opera */
@@ -216,20 +379,66 @@ main {
     flex: 1;
 }
 
-.footer {
-    background-color: #222;
-    color: white;
-    padding: 25px;
-    text-align: center;
+
+#homepage-feature-container {
+    margin-top: 0px;
+    position: relative;
     width: 100%;
-    box-sizing: border-box;
-    margin-top: auto;
+    height: 550px;
+    object-fit: cover; /* Crops the image perfectly without stretching it */
+    object-position: center top; /* Keeps the focus on the upper/middle part of the picture */
+    z-index: 0;
 }
 
-.footer a {
-    color: white;
-    text-decoration: none;
-    margin: 0 10px;
+.homepage-feature-image {
+    top: 0;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 550px;
+    object-fit: cover; /* Crops the image perfectly without stretching it */
+    object-position: center top; /* Keeps the focus on the upper/middle part of the picture */
+    z-index: 1; /* Keeps it above other content */
+
+    transition: opacity 1.0s ease-in-out;
+    
 }
 
-/* ...[Daniel] */
+.homepage-feature-image.fade {
+    opacity: 0;
+}
+
+.homepage-feature-image.show {
+    opacity: 1;
+}
+
+#homepage-feature-image-hue-overlay {
+    position: absolute;
+    width: 100%;
+    height: 550px;
+    background-color: #e1c528;
+    mix-blend-mode: hue; 
+    z-index: 2; /* Keeps it above other content */
+}
+
+#homepage-feature-image-overlay {
+    position: absolute;
+    width: 100%;
+    height: 550px;
+    background-color: #d9b035ab;
+    background-blend-mode: multiply; 
+    z-index: 3; /* Keeps it above other content */
+}
+
+#hompage-tagline {
+    z-index: 4;
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    transform: translate(0%, -50%);
+    color: #ffffff;
+    font-size: 60px;
+    text-align: left;
+    width: 50%;
+    margin-left: 20px;
+}

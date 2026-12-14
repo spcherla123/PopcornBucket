@@ -1,7 +1,7 @@
 body {
     padding: 0px;
     margin: 0px;
-    background-color: #ffffff;
+    background-color: var(--bg-color);
     max-width: 100%;
     overflow-x: hidden;
     
@@ -27,13 +27,13 @@ body {
 .search-container input {
     width: 100%;
     padding: 10px 15px;
-    background-color: #ffffff;
+    background-color: var(--bg-color);;
     border-left: none;
     border-right: none;
     border-top: none;
     border-bottom: solid;
     border-bottom-width: 1px;
-    color: black;
+    color: var(--bg-inverse);
     font-size: 18px;
     box-shadow: none;
      position: sticky;
@@ -89,7 +89,7 @@ body {
 
 .page-control {
     width:fit-content;
-    background-color: rgb(255, 255, 255);
+    background-color: var(--bg-color);
     justify-content: center;
     width: 100%;
     border-radius: 4px;
@@ -121,6 +121,8 @@ body {
   height: 100%;
   margin: 0px;
   border-width: 0px;
+  background-color: var(--bg-surface);;
+  color: var(--text-color);
 }
 
 .page-button {
@@ -145,7 +147,7 @@ body {
 
 
 .sidebar {
-    background-color: #ffffff;
+    background-color: var(--bg-color);;
     width: 20%;
     height: 80vh;
     display: block;
@@ -194,18 +196,19 @@ body {
     align-items: center; 
     box-sizing: border-box;
     padding: 10px;
+    background-color: var(--bg-surface);
 }
 
 
 
 .sidebar-element-name {
     position: relative;
-    color: black;
+    color: var(--text-color);
     font-size: 15px;
 }
 
 .sidebar-element-count {
     position: relative;
-    color: grey;
+    color: var(--text-color);
     font-size: 15px;
 }
