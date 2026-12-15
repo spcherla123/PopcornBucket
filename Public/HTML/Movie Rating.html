@@ -115,6 +115,13 @@
             margin-bottom: 50px;
         }
 
+
+        .empty-message {
+            font-style: italic;
+            opacity: 0.85;
+        }
+
+
         .movie-rating-card {
             background-color: var(--accent-color);
             padding: 20px;
@@ -125,11 +132,25 @@
             box-shadow: 0 4px 6px rgba(0,0,0,0.2);
         }
 
-        .star-rating {
-            margin: 15px 0;
+        .movie-rating-card h1 {
+                margin: 0 0 5px 0;
+                font-size: 1.8rem;
+            }
+
+.genre-tag {
+            display: inline-block;
+            background: #333;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-bottom: 5px;
         }
 
-            .star-rating .popcorn {
+        .star-rating .popcorn {
+                background: none;
+                border: none;
+                padding: 0;
                 font-size: 1.8rem;
                 cursor: pointer;
                 display: inline-block;
@@ -139,10 +160,11 @@
                 margin: 0 2px;
             }
 
-                .star-rating .popcorn:hover {
+                .star-rating .popcorn:hover,
+                .star-rating .popcorn:focus-visible {
                     transform: scale(1.2);
                     filter: none !important;
-                    opacity: 1 !important
+                    opacity: 1 !important;
                 }
 
             .star-rating:has(.popcorn:hover) .popcorn:not(:hover):not(:hover ~ .popcorn) {
@@ -154,7 +176,13 @@
                 filter: none;
                 opacity: 1;
             }
-
+.card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            margin-top: 10px;
+        }
 
         .reset-btn {
             background-color: #333;
@@ -172,6 +200,17 @@
                 background-color: #555;
             }
 
+.discuss-link {
+            color: #b80710;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+            .discuss-link:hover {
+                text-decoration: underline;
+            }
+
         .rating-display {
             font-size: 0.9rem;
             color: #555;
@@ -187,18 +226,18 @@
 
     <div id="main-page">
         <div class="header-section">
-            <div class="profile-container">
-                <div class="profile-section" id="profile-widget">
-                    <div class="profile-avatar">👤</div>
-                    <h2>Movie Fan </h2>
-                    <p>Navigation</p>
-                </div>
-                <div class="profile-dropdown" id="dropdown-menu">
-                    <a href="PopcornBucket.html">🏠 Home Page</a>
-                    <a href="communities-page.html">💬 Community Page</a>
-                </div>
+        <div class="profile-container">
+            <div class="profile-section" id="profile-widget">
+                <div class="profile-avatar" id="display-avatar">👤</div>
+                <h2 id="display-username">Movie Fan</h2>
+                <p id="rated-count-display">0 Rated</p>
+            </div>
+            <div class="profile-dropdown" id="dropdown-menu">
+                <a href="index.html">🏠 Home Page</a>
+                <a href="communities.html">💬 Community Page</a>
             </div>
         </div>
+    </div>
         
         <h2 class="section-title">🎬 Rated Movies</h2>
         <div class="watchlist-container" id="rated-container">
@@ -206,31 +245,6 @@
 
         <h2 class="section-title">🍿 Unrated Movies</h2>
         <div class="watchlist-container" id="unrated-container">
-            <div class="movie-rating-card" data-id="movie-123">
-                <h1>Super Man</h1>
-                <div class="star-rating">
-                    <span class="popcorn" data-value="1">🍿</span>
-                    <span class="popcorn" data-value="2">🍿</span>
-                    <span class="popcorn" data-value="3">🍿</span>
-                    <span class="popcorn" data-value="4">🍿</span>
-                    <span class="popcorn" data-value="5">🍿</span>
-                </div>
-                <p class="rating-display">No Rating Yet</p>
-                <button class="reset-btn">Reset Rating</button>
-            </div>
-
-            <div class="movie-rating-card" data-id="movie-321">
-                <h1>Inception</h1>
-                <div class="star-rating">
-                    <span class="popcorn" data-value="1">🍿</span>
-                    <span class="popcorn" data-value="2">🍿</span>
-                    <span class="popcorn" data-value="3">🍿</span>
-                    <span class="popcorn" data-value="4">🍿</span>
-                    <span class="popcorn" data-value="5">🍿</span>
-                </div>
-                <p class="rating-display">No Rating Yet</p>
-                <button class="reset-btn">Reset Rating</button>
-            </div>
         </div>
     </div>
 
