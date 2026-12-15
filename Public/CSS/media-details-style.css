@@ -1,62 +1,13 @@
 body 
 { 
-  color: rgb(255, 255, 255); 
+  color: var(--text-color);
   font-family: sans-serif;
 
    padding: 0px;
     margin: 0px;
-    background-color: #ffffff;
+    background-color: var(--bg-color);
     max-width: 100%;
     overflow-x: hidden;
-}
-
-/* Todo: move to a common style */
-
-#header {
-    height: 70px;
-    width: 100%;
-    max-width: 100%;
-    background-color: #ffc400;
-    display: flex;
-    align-items: center;
-    padding: 10px;
-    gap:40px;
-    justify-content: space-between; 
-}
-
-
-
-.header-logo {
-   background-color: #00000000;
-   outline-style: none;
-   border-style: none;
-   font-weight: bold;
-   font-size: 30px;
-   height: 80%;
-}
-
-.header-logo:hover {
-   background-color: #ffe17d;
-   color: white;
-   border-radius: 10px;
-   height: 80px;
-
-}
-
-.header-item {
-   background-color: #00000000;
-   outline-style: none;
-   border-style: none;
-   font-weight: bold;
-   font-size: 20px;
-}
-
-.header-item:hover {
-   background-color: #ffe17d;
-   color: white;
-   border-radius: 10px;
-   height: 80px;
-
 }
 
 
@@ -102,7 +53,7 @@ body
 }
 
 #details-title {
-  color: var(--text-color);
+  color: #000000;
   margin: 0;
   font-family: sans-serif;
   position: relative;
@@ -111,11 +62,12 @@ body
 /* Sets the max size of the details page */
 #details-container 
 { 
-  color: var(--text-color);
+  color: black;
   max-width: 100%; 
   margin: 0; 
   padding: 20px;
-  background-color: var(--bg-color)
+  background-color: var(--bg-color);
+  color: var(--text-color)
 }
 
 #details-banner-container {
@@ -557,6 +509,11 @@ h3 {
   border-radius: 4px;
   font-size: 0.85rem;
   font-weight: bold;
+}
+
+#details-title {
+  color: var(--text-color);
+
 }
 
 .details-title-container {
